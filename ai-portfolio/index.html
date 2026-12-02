@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f3ed">
+  <meta name="description" content="Портфолио AI-проектов Екатерины Дружинской. Автоматизация отчётности и откликов, боты, скрипты, аналитика данных и продуктовые прототипы.">
+  <title>Екатерина Дружинская — портфолио AI-проектов</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="projects.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip" href="#projects">К проектам</a>
+  <header class="site-header frame" id="top">
+    <a class="wordmark" href="#top"><span class="mark" aria-hidden="true">ЕД</span> Екатерина Дружинская</a>
+    <nav aria-label="Разделы"><a href="#projects">Проекты</a><a href="#demo">Демо</a><a href="#contact">Контакты</a></nav>
+  </header>
+  <main>
+    <section class="hero frame" aria-labelledby="heading">
+      <div class="hero-content">
+        <p class="eyebrow hero-label"><span></span> Портфолио / Екатерина Дружинская</p>
+        <h1 id="heading">Автоматизация<br><em>с помощью ИИ</em></h1>
+        <p class="lead">Собираю инструменты для повторяющихся задач, от сверки выгрузок 1С до Telegram-ботов и продуктовых прототипов. Использую ИИ для работы с кодом и гипотезами, а результат проверяю по данным и сценариям.</p>
+        <div class="hero-actions"><a class="button primary" href="#projects">Смотреть проекты</a><a class="button secondary" href="https://github.com/druzhinskaia">GitHub</a></div>
+        <p class="stack">ChatGPT <span>·</span> Claude <span>·</span> Cursor</p>
+      </div>
+      <figure class="hero-art" aria-label="Этапы работы со сверкой данных: импорт, проверка и реестр расхождений">
+        <div class="art-caption"><span class="art-dot"></span> СВЕРКА ДАННЫХ <span class="art-type">EXCEL / VBA</span></div>
+        <div class="flow">
+          <div class="node"><span class="node-icon" aria-hidden="true">▤</span><div><b>Импорт</b><small>Выгрузка 1С и реестр платежей</small></div></div>
+          <div class="connector"></div>
+          <div class="node highlighted"><span class="node-icon" aria-hidden="true">≋</span><div><b>Сопоставление</b><small>КБК, сумма, дата и реквизиты</small></div></div>
+          <div class="connector"></div>
+          <div class="node"><span class="node-icon" aria-hidden="true">✓</span><div><b>Проверка</b><small>Совпадения и спорные строки</small></div></div>
+        </div>
+        <figcaption class="art-foot"><span>ИМПОРТ</span><span>ПРАВИЛА</span><span>РЕЕСТР</span></figcaption>
+      </figure>
+    </section>
+    <section class="evidence" aria-label="Опыт и результаты">
+      <div class="frame evidence-grid">
+        <div><strong>120–140</strong><span>организаций в проекте отчётности</span></div>
+        <div><strong>3</strong><span>коллег обучила работе с формой</span></div>
+        <div><strong>Docker</strong><span>автоматизация откликов на hh.ru</span></div>
+      </div>
+    </section>
+    <section class="frame project-section" id="projects" aria-labelledby="project-title">
+      <div class="section-head">
+        <div><p class="eyebrow">Работа · личные инициативы · тестовые</p><h2 id="project-title">Проекты</h2></div>
+        <p>В кейсах описаны задача, мой вклад и результат. Где доступны демо или исходники, их можно открыть из карточки.</p>
+      </div>
+      <div class="filters" role="group" aria-label="Фильтр проектов">
+        <button class="filter active" type="button" aria-pressed="true" data-filter="all">Все проекты</button>
+        <button class="filter" type="button" aria-pressed="false" data-filter="automation">Автоматизация</button>
+        <button class="filter" type="button" aria-pressed="false" data-filter="bots">Боты и интеграции</button>
+        <button class="filter" type="button" aria-pressed="false" data-filter="data">Данные и скрипты</button>
+        <button class="filter" type="button" aria-pressed="false" data-filter="product">Прототипы</button>
+      </div>
+      <div class="sr-only" id="project-count" role="status"></div>
+      <div id="project-list" class="project-grid"></div>
+      <noscript><p>Для фильтрации и просмотра карточек включите JavaScript. Исходники публичных проектов доступны на <a href="https://github.com/druzhinskaia?tab=repositories">GitHub</a>.</p></noscript>
+    </section>
+    <section class="demo-section" id="demo" aria-labelledby="demo-title">
+      <div class="frame">
+        <div class="section-head"><div><p class="eyebrow">Демонстрационные данные</p><h2 id="demo-title">Как работает сверка</h2></div><p>Упрощённый пример логики из кейса по 1С:БГУ. Сумма и КБК задают кандидатов, дата помогает выделить точное совпадение.</p></div>
+        <div class="demo-panel">
+          <div class="demo-controls">
+            <label for="scenario">Сценарий</label>
+            <select id="scenario">
+              <option value="base">Точное совпадение, спорная строка и пропуск</option>
+              <option value="duplicates">Две одинаковые записи в реестре</option>
+              <option value="wrong-code">Та же сумма, другой КБК</option>
+            </select>
+            <button type="button" class="button primary" id="run-demo">Запустить сверку</button>
+            <p class="demo-summary" id="demo-summary" role="status">Выберите сценарий и запустите проверку.</p>
+          </div>
+          <div class="tables">
+            <div class="demo-table"><table><caption>Выгрузка 1С</caption><thead><tr><th scope="col">Запись</th><th scope="col">Сумма</th><th scope="col">КБК</th><th scope="col">Дата</th></tr></thead><tbody id="source-table"></tbody></table></div>
+            <div class="demo-table"><table><caption>Реестр платежей</caption><thead><tr><th scope="col">Запись</th><th scope="col">Сумма</th><th scope="col">КБК</th><th scope="col">Дата</th></tr></thead><tbody id="registry-table"></tbody></table></div>
+          </div>
+          <div class="demo-table results" id="result-wrap" hidden><table><caption>Результат сверки</caption><thead><tr><th scope="col">Запись 1С</th><th scope="col">Запись в реестре</th><th scope="col">Статус</th></tr></thead><tbody id="result-table"></tbody></table></div>
+        </div>
+      </div>
+    </section>
+    <section class="frame approach" id="approach" aria-labelledby="approach-title">
+      <p class="eyebrow">Разработка с ИИ</p>
+      <h2 id="approach-title">Как я работаю</h2>
+      <div class="approach-grid">
+        <article><h3>Формулирую задачу</h3><p>Разбираю ручной процесс, описываю входные данные, правила обработки и случаи, где решение должен принять человек.</p></article>
+        <article><h3>Собираю реализацию</h3><p>Использую ChatGPT и Claude для проработки логики, вариантов реализации и ревью. В Cursor работаю с кодом и правками в проекте.</p></article>
+        <article><h3>Проверяю результат</h3><p>Сверяю расчёты с исходными строками, проверяю исключения и пограничные сценарии. В публичных демо использую тестовые данные.</p></article>
+      </div>
+    </section>
+  </main>
+  <footer class="footer" id="contact">
+    <div class="frame footer-inner"><div><p class="eyebrow">Контакты</p><h2>Екатерина Дружинская</h2></div><div class="contact-links"><a href="mailto:comfe2436@gmail.com">Email</a><a href="https://t.me/dru_zh">Telegram</a><a href="https://github.com/druzhinskaia">GitHub</a></div></div>
+  </footer>
+</body>
+</html>
